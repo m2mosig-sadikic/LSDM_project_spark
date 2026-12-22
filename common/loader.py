@@ -2,6 +2,7 @@
 import csv
 import re
 from pathlib import Path
+from common.spark_session import get_spark
 
 from pyspark.sql.types import (DoubleType, LongType, StringType, StructField,
                                StructType)
@@ -39,9 +40,6 @@ def load_table(spark, table):
 
 
 if __name__ == "__main__":
-    # Quick check: python -m common.loader
-    from common.spark_session import get_spark
-
     spark = get_spark("loader-check")
     for name in ("machine_events", "job_events", "task_events", "task_usage"):
         if not (DATA_DIR / name).is_dir():
