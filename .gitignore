@@ -1,0 +1,23 @@
+# Dataset
+data/*
+!data/.gitkeep
+*.csv.gz
+*.parquet/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# Editors and system
+.vscode/
+.idea/
+*.swp
+.DS_Store
